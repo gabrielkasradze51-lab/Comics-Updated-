@@ -1,25 +1,41 @@
-function initIndexTheme() {
+function safeGetStorage(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage errors in restricted/sandboxed contexts
+  }
+}
+
+function initRioTheme() {
   const root = document.documentElement;
   const palette = {
     dark: {
-      "--bg-page": "#120c18",
-      "--bg-card": "#22172e",
-      "--border-card": "rgba(244, 114, 182, 0.35)",
-      "--text-main": "#fdf4ff",
-      "--text-muted": "#e9d5ff",
-      "--accent": "#ec4899",
-      "--btn-bg": "#322244",
-      "--btn-text": "#fdf4ff"
+      "--bg-page": "#05140e",
+      "--bg-card": "#0c291e",
+      "--border-card": "rgba(52, 211, 153, 0.35)",
+      "--text-main": "#ecfdf5",
+      "--text-muted": "#6ee7b7",
+      "--accent": "#10b981",
+      "--btn-bg": "#0f3828",
+      "--btn-text": "#ecfdf5"
     },
     light: {
-      "--bg-page": "#fdf4ff",
-      "--bg-card": "#fae8ff",
-      "--border-card": "rgba(74, 4, 78, 0.28)",
-      "--text-main": "#4a044e",
-      "--text-muted": "#86198f",
-      "--accent": "#c026d3",
-      "--btn-bg": "#f5d0fe",
-      "--btn-text": "#4a044e"
+      "--bg-page": "#ecfdf5",
+      "--bg-card": "#d1fae5",
+      "--border-card": "rgba(6, 78, 59, 0.3)",
+      "--text-main": "#064e3b",
+      "--text-muted": "#047857",
+      "--accent": "#059669",
+      "--btn-bg": "#a7f3d0",
+      "--btn-text": "#064e3b"
     }
   };
 
@@ -53,7 +69,7 @@ function mountThemeToggle(root, palette) {
     const mode = theme === "light" ? "light" : "dark";
     const vars = palette[mode];
     root.setAttribute("data-theme", mode);
-    localStorage.setItem("tshrafne-theme", mode);
+    safeSetStorage("tshrafne-theme", mode);
     Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     toggleBtn.style.backgroundColor = vars["--btn-bg"];
     toggleBtn.style.color = vars["--btn-text"];
@@ -64,14 +80,112 @@ function mountThemeToggle(root, palette) {
     toggleBtn.textContent = mode === "light" ? "🌙 Dark Mode" : "☀️ Light Mode";
   };
 
-  applyTheme(localStorage.getItem("tshrafne-theme") || "dark");
+  applyTheme(safeGetStorage("tshrafne-theme") || "dark");
   toggleBtn.addEventListener("click", () => {
     applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
   });
 }
 
+function initRioStoryCards() {
+  const existingBackdrop = document.querySelector(".card-backdrop");
+  if (existingBackdrop) existingBackdrop.remove();
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "card-backdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  backdrop.innerHTML = `
+    <div class="expanded-stage" role="dialog" aria-modal="true" aria-label="Rio Vidal Full Story">
+      <button type="button" class="close-card-btn" aria-label="Close story">✕</button>
+      <div class="expanded-mount"></div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const mount = backdrop.querySelector(".expanded-mount");
+  const closeBtn = backdrop.querySelector(".close-card-btn");
+  let lastFocusedCard = null;
+
+  function buildExpandedStory(card) {
+    const clone = card.cloneNode(true);
+    clone.removeAttribute("tabindex");
+
+    const preview = clone.querySelector(".story-preview");
+    if (preview) {
+      preview.remove();
+    }
+
+    const fullStory = clone.querySelector(".story-full");
+    if (fullStory) {
+      fullStory.hidden = false;
+      fullStory.removeAttribute("hidden");
+      fullStory.style.display = "block";
+    }
+
+    return clone;
+  }
+
+  function openStory(card) {
+    lastFocusedCard = card;
+    mount.innerHTML = "";
+    mount.appendChild(buildExpandedStory(card));
+
+    backdrop.classList.add("is-open");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeStory() {
+    backdrop.classList.remove("is-open");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    mount.innerHTML = "";
+
+    if (lastFocusedCard) {
+      lastFocusedCard.focus();
+      lastFocusedCard = null;
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    if (event.target === backdrop) {
+      closeStory();
+      return;
+    }
+
+    const card = event.target.closest(".story-card, .power-card");
+    if (card && !event.target.closest(".expanded-mount")) {
+      openStory(card);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && backdrop.classList.contains("is-open")) {
+      closeStory();
+      return;
+    }
+
+    const focusedCard = event.target.closest(".story-card, .power-card");
+    if (
+      focusedCard &&
+      !event.target.closest(".expanded-mount") &&
+      (event.key === "Enter" || event.key === " ")
+    ) {
+      event.preventDefault();
+      openStory(focusedCard);
+    }
+  });
+
+  closeBtn.addEventListener("click", closeStory);
+}
+
+function initRioPage() {
+  initRioTheme();
+  initRioStoryCards();
+}
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initIndexTheme);
+  document.addEventListener("DOMContentLoaded", initRioPage);
 } else {
-  initIndexTheme();
+  initRioPage();
 }

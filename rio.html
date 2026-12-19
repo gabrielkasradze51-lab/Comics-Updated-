@@ -6,16 +6,15 @@
   <title>Rio Vidal / Death - L. Tshrafne</title>
   <link rel="stylesheet" href="rio.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <script src="app.js"></script>
-
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <script src="app.js" defer></script>
 </head>
 <body>
 
   <main class="page-layout">
 
-<svg class="rio-growing-tree" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="rio-growing-tree" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Roots & Main Trunk -->
       <path class="tree-trunk"
         d="M180 318
@@ -68,13 +67,13 @@
       </g>
     </svg>
 
-
     <div class="top-panels-grid">
       <div class="panel border-rio"><img src="https://i.pinimg.com/736x/57/f6/72/57f672e1b3c1446cecb6486f0a616a18.jpg" alt="Rio Vidal Comic Panel 1"></div>
       <div class="panel border-rio"><img src="https://i.pinimg.com/736x/cf/3e/66/cf3e663c4add9c6d69a5af7979e8184f.jpg" alt="Lady Death Panel 2"></div>
       <div class="panel border-rio"><img src="https://i.pinimg.com/736x/0a/c2/48/0ac2488cf523c840296616c7988defae.jpg" alt="Green Witch Magic Panel 3"></div>
       <div class="panel border-rio"><img src="https://i.pinimg.com/1200x/43/fb/49/43fb49815d89418bb66b42040e09363b.jpg" alt="Rio Vidal Panel 4"></div>
     </div>
+
     <div class="hero-middle-grid">
       <div class="hero-card bg-rio border-rio">
         <h1>Unveiling<br>Rio Vidal</h1>
@@ -92,12 +91,40 @@
           <span class="subtext">Cosmic Entity // Green Witch</span>
           <h2>Her Story</h2>
         </div>
-        <p>Existing since the dawn of life and mortality, Rio Vidal walks the threshold between the living world and the afterlife. As the first Green Witch and the personification of Death, her presence is both terrifying and strangely magnetic—bound by timeless rituals, dark devotion, and an unbreakable cosmic duty.</p>
 
-        <div class="story-extra-box bg-rio border-rio">
-          <span class="subtext">Myth &amp; Mantle</span>
-          <h3>Rio Vidal &amp; Lady Death</h3>
-          <p>Behind her sharp wit and quiet authority lies the oldest truth of all: everything returns to the earth. Whether tending wild roots or claiming what is owed, Rio reminds everyone she crosses paths with that endings are simply part of the design.</p>
+        <div class="card-grid">
+          <article class="power-card story-card" tabindex="0">
+            <span class="subtext">Chapter I // Click to Expand</span>
+            <h3>The First Green Witch</h3>
+            <p class="story-preview">Before covens had names, Rio walked the wild roots—knowing that every bloom requires rot to feed it.</p>
+            <div class="story-full" hidden>
+              <p>Existing since the dawn of life and mortality, Rio Vidal walks the threshold between the living world and the afterlife. As the original Green Witch, her magic is neither gentle nor cruel by choice—it is the uncompromising law of soil, seed, and winter.</p>
+              <p>Where mortals pray for permanence, Rio understands that transformation is the only honest thing in the universe. She tends the quiet borders where forest turns to ash and ash turns back into moss.</p>
+              <p>To cross her path is to feel the weight of centuries: a calm, razor-edged intimacy with everything that has ever ended.</p>
+            </div>
+          </article>
+
+          <article class="power-card story-card" tabindex="0">
+            <span class="subtext">Chapter II // Click to Expand</span>
+            <h3>Lady Death's Covenant</h3>
+            <p class="story-preview">Behind her sharp wit and quiet authority lies an unbreakable cosmic duty: collecting what is owed.</p>
+            <div class="story-full" hidden>
+              <p>Behind the mask of Rio Vidal stands Lady Death—a cosmic constant older than pantheons, bargains, or prophecy. Her presence is magnetic precisely because she never pretends to be a savior.</p>
+              <p>Deals with Death always carry a ledger. Even when she lingers in the mortal world, laughs in the dark, or spares a moment of mercy, the boundary she guards never truly opens for free.</p>
+              <p>Every witch who tries to cheat the grave eventually discovers that Death isn't a door they can lock—she is the room itself.</p>
+            </div>
+          </article>
+
+          <article class="power-card story-card" tabindex="0">
+            <span class="subtext">Chapter III // Click to Expand</span>
+            <h3>Grief, Devotion &amp; The Road</h3>
+            <p class="story-preview">Bound by timeless rituals and bitter love, Rio's hardest battles are fought on the Witches' Road.</p>
+            <div class="story-full" hidden>
+              <p>What makes Rio unforgettable isn't just cosmic authority—it is the terrible grace of how she carries devotion. Love and finality share the same orbit in her story, turning every reunion into a reckoning.</p>
+              <p>When covens test the Road and chase power at any cost, Rio stands as the mirror they can't outrun: proof that even magic cannot outlast its season.</p>
+              <p>In the end, every story returns to her—not as a tragedy, but as the stillness after the storm.</p>
+            </div>
+          </article>
         </div>
       </div>
       <div class="story-author-img border-rio">
@@ -192,7 +219,6 @@
     </nav>
   </header>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-title bg-dark border-rio">
       <h2>L. Tshrafne</h2>
@@ -228,6 +254,6 @@
       </div>
     </div>
   </footer>
-<script src="rio.js"></script>
+  <script src="rio.js" defer></script>
 </body>
 </html>
